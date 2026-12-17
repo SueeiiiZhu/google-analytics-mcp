@@ -17,7 +17,7 @@ nox -s tests-3.13
 `install -e ".[dev]"` installs the package plus `black` and `nox`. `nox -s lint` checks formatting only. `nox -s format` applies `black` fixes. `nox -s tests-<python>` runs `coverage` with `unittest discover`; `nox -s tests*` runs all supported versions available locally.
 
 ## Coding Style & Naming Conventions
-Follow PEP 8 with `black` enforcing an 80-character line length. Use 4-space indentation, module docstrings, and explicit imports. Keep module names lowercase with underscores, mirror the existing package layout, and name test files `*_test.py`. Favor small helper functions in `analytics_mcp/tools/` instead of adding logic directly to the server entry point.
+Keep module names lowercase with underscores, mirror the existing package layout, and name test files `*_test.py`. Favor small helper functions in `analytics_mcp/tools/` instead of adding logic directly to the server entry point.
 
 ## Testing Guidelines
 Write unit tests with the standard library `unittest` framework. Place tests under `tests/` and match the discovery pattern used in `noxfile.py`: `*_test.py`. Add coverage for new tool behavior and validation helpers, especially input normalization and API request shaping. Run the narrowest relevant session locally before opening a PR, then run the full `nox -s tests*` matrix when possible.
